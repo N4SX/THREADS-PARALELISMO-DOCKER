@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  master:
+    build: ./master
+    ports:
+      - "8081:8080"
+    networks:
+      - app-network
+    depends_on:
+      - slave1
+      - slave2
+  slave1:
+    build: ./slave1
+    networks:
+      - app-network
+  slave2:
+    build: ./slave2
+    networks:
+      - app-network
+networks:
+  app-network:
+    driver: bridge
